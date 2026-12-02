@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon programme d'anglais — Décembre 2026</title>
+<style>
+  :root{
+    --navy:#1F2A44; --orange:#E8641B; --orange-soft:#FCE9DC; --bg:#FAF8F5; --card:#FFFFFF;
+    --line:#E3DED5; --muted:#6B6B6B; --green:#2E8B57; --light:#F4F1EC;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#1d1d1d;line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:28px 20px 24px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 16px}
+  header .wrap{padding:0}
+  h1{margin:0 0 4px;font-size:1.6rem}
+  .sub{color:#C9D1E3;font-size:.92rem}
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .pill{background:rgba(255,255,255,.08);border-radius:12px;padding:14px}
+  .pill .big{font-size:1.5rem;font-weight:700}
+  .pill.test{background:var(--orange)}
+  .bar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:8px}
+  .bar>div{height:100%;background:var(--orange);border-radius:99px;transition:width .3s}
+  .bar.light{background:var(--light)}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+  nav button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap;color:var(--navy)}
+  nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  section{display:none;padding:20px 0 40px}
+  section.on{display:block}
+  h2{color:var(--navy);font-size:1.2rem;margin:22px 0 10px}
+  h2 .acc{color:var(--orange)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .meta{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;font-size:.9rem;background:var(--light);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+  .meta b{color:var(--navy)}
+  .task{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  .task:last-child{border-bottom:0}
+  .task input{width:22px;height:22px;accent-color:var(--orange);flex:none;cursor:pointer}
+  .task .lbl{flex:1}
+  .task .dur{color:var(--muted);font-size:.85rem}
+  .task.done .lbl{text-decoration:line-through;color:var(--muted)}
+  .prompt{background:var(--orange-soft);border-radius:10px;padding:12px;margin-top:12px;font-style:italic}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th{background:var(--navy);color:#fff;font-weight:600;padding:8px 6px;text-align:center;font-size:.8rem}
+  th:first-child,td:first-child{text-align:left}
+  td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:center}
+  td input{width:20px;height:20px;accent-color:var(--orange);cursor:pointer}
+  tr.we td{background:var(--light)}
+  tr.today td{background:var(--orange-soft)}
+  td.note{text-align:left;color:var(--muted);font-size:.78rem}
+  .dash{color:#bbb}
+  .obj{margin-bottom:14px}
+  .obj .row{display:flex;justify-content:space-between;font-size:.95rem}
+  .obj .row{gap:10px}
+  .obj .row b{color:var(--navy);white-space:nowrap}
+  .obj .bar>div{background:var(--orange)}
+  .obj.ok .bar>div{background:var(--green)}
+  .rating{display:grid;grid-template-columns:110px repeat(5,1fr);gap:6px;align-items:center;margin-bottom:6px}
+  .rating label{text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 0;cursor:pointer;background:#fff}
+  .rating input{display:none}
+  .rating input:checked+span{color:#fff}
+  .rating label:has(input:checked){background:var(--orange);border-color:var(--orange);color:#fff}
+  textarea,input[type=number]{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+  input[type=number]{width:110px}
+  .num{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;background:var(--navy);color:#fff}
+  .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn.danger{background:#fff;color:#B3261E;border:1px solid #E7B8B4}
+  .small{font-size:.85rem;color:var(--muted)}
+  .routine td,.routine th{text-align:left}
+  @media (max-width:640px){
+    .hero{grid-template-columns:1fr}
+    .meta{grid-template-columns:1fr}
+    th{font-size:.68rem;padding:6px 2px}
+    td{padding:6px 2px}
+    td.note{display:none} th.note{display:none}
+    .rating{grid-template-columns:80px repeat(5,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Mon programme d'anglais — Décembre 2026</h1>
+    <div class="sub">Démarrage : mercredi 2 décembre 2026 · Niveau de départ : A2 (EF SET 32/100)</div>
+    <div class="hero">
+      <div class="pill test">
+        <div class="small" style="color:#fff">Prochain test EF SET</div>
+        <div class="big">Mercredi 24 février 2027</div>
+        <div id="countdown" style="font-weight:600"></div>
+      </div>
+      <div class="pill">
+        <div class="small" style="color:#C9D1E3">Progression du mois</div>
+        <div class="big" id="pct">0 %</div>
+        <div class="bar"><div id="pctbar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap" id="tabs">
+  <button data-t="today" class="on">Aujourd'hui</button>
+  <button data-t="weeks">Semaines</button>
+  <button data-t="goals">Objectifs</button>
+  <button data-t="routine">Routine</button>
+  <button data-t="bilan">Bilan</button>
+</div></nav>
+
+<main class="wrap">
+
+  <section id="today" class="on"></section>
+
+  <section id="weeks"></section>
+
+  <section id="goals">
+    <h2>Objectifs du mois</h2>
+    <div class="card" id="goalsCard"></div>
+    <p class="small">Les compteurs se remplissent tout seuls quand tu coches tes séances.</p>
+  </section>
+
+  <section id="routine">
+    <h2>Ta routine quotidienne (40 min)</h2>
+    <div class="card">
+      <table class="routine">
+        <tr><th>Bloc</th><th>Durée</th><th>Comment faire</th></tr>
+        <tr><td><b>Écoute</b></td><td>15 min</td><td>1<sup>re</sup> écoute sans le texte (note le sujet), 2<sup>e</sup> écoute avec la transcription. Souligne les mots inconnus.</td></tr>
+        <tr><td><b>Anki</b></td><td>10 min</td><td>Révisions du jour + 5 nouvelles cartes : phrase anglaise au recto, traduction au verso.</td></tr>
+        <tr><td><b>Écriture</b></td><td>10 min</td><td>5 phrases sur le sujet de la semaine, à envoyer à Claude pour correction.</td></tr>
+        <tr><td><b>Shadowing</b></td><td>5 min</td><td>2-3 phrases de l'épisode : répète en même temps que l'audio, 5 fois.</td></tr>
+        <tr><td><b>Tuteur</b></td><td>2 × 30 min / sem.</td><td>Mercredi et samedi, sur italki ou Preply.</td></tr>
+      </table>
+    </div>
+    <h2>Ressources</h2>
+    <div class="card">
+      <div class="task" style="cursor:default"><span class="lbl"><b>BBC « 6 Minute English »</b> — épisodes courts avec transcription (semaines 1 à 4)</span></div>
+      <div class="task" style="cursor:default"><span class="lbl"><b>« English Learning for Curious Minds »</b> — podcast pour apprenants (à partir de la semaine 4)</span></div>
+      <div class="task" style="cursor:default"><span class="lbl"><b>Anki</b> — AnkiDroid (Android, gratuit) ou AnkiWeb (navigateur, gratuit)</span></div>
+      <div class="task" style="cursor:default"><span class="lbl"><b>italki / Preply</b> — tuteurs « communautaires » pour la conversation</span></div>
+    </div>
+  </section>
+
+  <section id="bilan">
+    <h2>Bilan du mois — jeudi 31 décembre</h2>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy)">Mes chiffres</h3>
+      <div class="num"><span>Cartes Anki créées</span><input type="number" min="0" data-k="b_cartes"></div>
+      <div class="num"><span>Épisodes écoutés (auto)</span><b id="b_ep">0</b></div>
+      <div class="num"><span>Textes envoyés pour correction (auto)</span><b id="b_tx">0</b></div>
+      <div class="num"><span>Cours avec un tuteur (auto)</span><b id="b_tu">0</b></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy)">Mon ressenti (1 = difficile, 5 = à l'aise)</h3>
+      <div id="ratings"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy)">Mes progrès</h3>
+      <div id="progress"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy)">Ce qui a bien marché / ce que je change en janvier</h3>
+      <textarea rows="5" data-k="b_notes" placeholder="Écris ici…"></textarea>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--navy)">Sauvegarde</h3>
+      <p class="small">Tes coches sont enregistrées dans ce navigateur uniquement. Pour passer du téléphone à l'ordinateur, exporte ta progression puis importe-la sur l'autre appareil.</p>
+      <div class="btns">
+        <button class="btn" id="exp">Exporter ma progression</button>
+        <button class="btn ghost" id="impBtn">Importer</button>
+        <input type="file" id="imp" accept="application/json" hidden>
+        <button class="btn danger" id="reset">Tout effacer</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const KEY = "anglais-dec-2026";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const JOURS = ["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+const TASKS = [
+  {k:"ecoute", l:"Écoute", d:"15 min"},
+  {k:"anki", l:"Anki", d:"10 min"},
+  {k:"ecriture", l:"Écriture", d:"10 min"},
+  {k:"shadow", l:"Shadowing", d:"5 min"},
+  {k:"tuteur", l:"Tuteur", d:"30 min"},
+];
+const TUTOR = [5,9,12,16,19,23,26,30];
+const WEEKS = [
+  {n:1,start:2,end:6,theme:"Me and my daily life",gram:"Présent simple (I work, I live, I like…)",listen:"BBC « 6 Minute English »",
+   prompt:"Describe your day: I wake up at… I go to work by… In the evening I…",vocab:"wake up, commute, have lunch, go to bed, weekend, usually, sometimes"},
+  {n:2,start:7,end:13,theme:"My job",gram:"Présent simple + vocabulaire du travail",listen:"BBC « 6 Minute English »",
+   prompt:"Explain your job: I work in the treasury department of… Every day I…",vocab:"bank, payment, invoice, exchange rate, report, deadline, meeting, colleague"},
+  {n:3,start:14,end:20,theme:"Last weekend and past events",gram:"Prétérit (went, did, saw, bought…)",listen:"BBC « 6 Minute English »",
+   prompt:"What did you do last weekend? Where did you go? Who did you see?",vocab:"go/went, see/saw, buy/bought, take/took, eat/ate, meet/met"},
+  {n:4,start:21,end:27,theme:"Christmas and family",gram:"Futur proche : I'm going to… / I will…",listen:"« 6 Minute English » + « English Learning for Curious Minds »",
+   prompt:"What are you going to do for Christmas? Who are you going to see?",vocab:"holiday, gift, celebrate, family dinner, invite, wish, Merry Christmas"},
+  {n:5,start:28,end:31,theme:"My year and my goals for 2027",gram:"Prétérit + futur (bilan et objectifs)",listen:"« English Learning for Curious Minds »",
+   prompt:"What did you learn in 2026? What are your goals for 2027?",vocab:"goal, improve, achieve, plan, progress, proud, next year"},
+];
+
+function plan(day){
+  const wd = new Date(2026, 11, day).getDay();
+  const a = {ecoute:true, anki:true, ecriture:true, shadow:true, tuteur:TUTOR.includes(day)};
+  let note = "";
+  if (day === 2) note = "Jour 1 : installer Anki + BBC Learning English.";
+  if (wd === 0){ a.ecriture=false; a.shadow=false; note="Révision : relire les corrections de la semaine. Écoute libre (série, vidéo)."; }
+  if (day === 24){ a.ecriture=false; a.shadow=false; note="Réveillon : séance courte."; }
+  if (day === 25){ a.ecoute=false; a.ecriture=false; a.shadow=false; note="Noël : Anki seulement."; }
+  if (day === 31){ a.ecriture=false; a.shadow=false; note="Remplir le bilan du mois (onglet Bilan)."; }
+  if (a.tuteur && !note) note = "Cours tuteur 30 min (italki / Preply).";
+  return {a, note, wd};
+}
+const weekOf = d => WEEKS.find(w => d >= w.start && d <= w.end);
+const id = (d,k) => `d${d}_${k}`;
+
+// ---------- Rendu ----------
+function renderToday(){
+  const el = document.getElementById("today");
+  const now = new Date();
+  let day = null;
+  if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 2) day = now.getDate();
+  if (!day){
+    const before = now < new Date(2026,11,2);
+    el.innerHTML = `<h2>Aujourd'hui</h2><div class="card">${before ? "Le programme commence le mercredi 2 décembre 2026." :
+      "Le programme de décembre est terminé : remplis ton bilan et demande à Claude le programme de janvier."}</div>`;
+    return;
+  }
+  const w = weekOf(day), {a, note, wd} = plan(day);
+  let html = `<h2>${JOURS[wd]} ${day} décembre — <span class="acc">${w.theme}</span></h2><div class="card">`;
+  TASKS.filter(t => a[t.k]).forEach(t => {
+    const k = id(day,t.k), c = state[k] ? "checked" : "";
+    html += `<label class="task ${c?"done":""}"><input type="checkbox" data-k="${k}" ${c}><span class="lbl">${t.l}</span><span class="dur">${t.d}</span></label>`;
+  });
+  if (note) html += `<p class="small" style="margin:10px 0 0">${note}</p>`;
+  html += `<div class="prompt"><b style="font-style:normal">Sujet d'écriture :</b><br>${w.prompt}</div>`;
+  html += `<div class="meta" style="margin-top:12px;margin-bottom:0"><b>Grammaire</b><span>${w.gram}</span><b>Écoute</b><span>${w.listen}</span><b>Mots à apprendre</b><span>${w.vocab}</span></div></div>`;
+  el.innerHTML = html;
+}
+
+function renderWeeks(){
+  const el = document.getElementById("weeks");
+  const now = new Date();
+  const today = (now.getFullYear()===2026 && now.getMonth()===11) ? now.getDate() : -1;
+  let html = `<p class="small" style="margin-top:0">Coche chaque bloc terminé. « — » = rien de prévu ce jour-là.</p>`;
+  WEEKS.forEach(w => {
+    html += `<h2>Semaine ${w.n} · ${w.start}–${w.end} déc. — <span class="acc">${w.theme}</span></h2><div class="card">`;
+    html += `<div class="meta"><b>Grammaire</b><span>${w.gram}</span><b>Écoute</b><span>${w.listen}</span><b>Sujet d'écriture</b><span><i>${w.prompt}</i></span><b>Mots à apprendre</b><span>${w.vocab}</span></div>`;
+    html += `<table><tr><th>Jour</th>${TASKS.map(t=>`<th>${t.l}</th>`).join("")}<th class="note">Note</th></tr>`;
+    for (let d = w.start; d <= w.end; d++){
+      const {a, note, wd} = plan(d);
+      const cls = d===today ? "today" : (wd===0||wd===6 ? "we" : "");
+      html += `<tr class="${cls}"><td><b>${JOURS[wd].slice(0,3)}.</b> ${d}</td>`;
+      TASKS.forEach(t => {
+        const k = id(d,t.k);
+        html += a[t.k] ? `<td><input type="checkbox" data-k="${k}" ${state[k]?"checked":""} aria-label="${t.l} ${d}"></td>` : `<td class="dash">—</td>`;
+      });
+      html += `<td class="note">${note}</td></tr>`;
+    }
+    html += `</table></div>`;
+  });
+  el.innerHTML = html;
+}
+
+function counts(){
+  const c = {ecoute:0, anki:0, ecriture:0, shadow:0, tuteur:0, done:0, total:0};
+  for (let d = 2; d <= 31; d++){
+    const {a} = plan(d);
+    TASKS.forEach(t => { if (a[t.k]){ c.total++; if (state[id(d,t.k)]){ c[t.k]++; c.done++; } } });
+  }
+  return c;
+}
+
+function renderGoals(){
+  const c = counts();
+  const cartes = parseInt(state.b_cartes || 0, 10) || 0;
+  const goals = [
+    ["Épisodes écoutés en entier", c.ecoute, 20],
+    ["Jours avec Anki", c.anki, 29],
+    ["Cartes Anki créées (à saisir dans Bilan)", cartes, 100],
+    ["Textes de 5 phrases envoyés pour correction", c.ecriture, 20],
+    ["Séances de shadowing", c.shadow, 20],
+    ["Cours avec un tuteur", c.tuteur, 8],
+  ];
+  document.getElementById("goalsCard").innerHTML = goals.map(([l,v,t]) => {
+    const p = Math.min(100, Math.round(v/t*100));
+    return `<div class="obj ${v>=t?"ok":""}"><div class="row"><span>${l}</span><b>${v} / ${t}${v>=t?" ✓":""}</b></div><div class="bar light"><div style="width:${p}%"></div></div></div>`;
+  }).join("");
+  const pct = c.total ? Math.round(c.done/c.total*100) : 0;
+  document.getElementById("pct").textContent = pct + " %";
+  document.getElementById("pctbar").style.width = pct + "%";
+  document.getElementById("b_ep").textContent = c.ecoute;
+  document.getElementById("b_tx").textContent = c.ecriture;
+  document.getElementById("b_tu").textContent = c.tuteur;
+}
+
+function renderBilan(){
+  document.getElementById("ratings").innerHTML = ["Écoute","Lecture","Écriture","Oral"].map(s => {
+    const k = "r_" + s;
+    return `<div class="rating"><span>${s}</span>${[1,2,3,4,5].map(i =>
+      `<label><input type="radio" name="${k}" value="${i}" data-k="${k}" ${String(state[k])===String(i)?"checked":""}><span>${i}</span></label>`).join("")}</div>`;
+  }).join("");
+  const items = ["Je comprends le sujet d'un épisode dès la 1re écoute","J'écris 5 phrases sans dictionnaire",
+    "J'ai tenu une conversation de 30 min avec mon tuteur","Je connais le vocabulaire de base de mon travail en anglais",
+    "Je peux parler de mes projets pour 2027 en anglais"];
+  document.getElementById("progress").innerHTML = items.map((s,i) => {
+    const k = "p_" + i, c = state[k] ? "checked" : "";
+    return `<label class="task ${c?"done":""}"><input type="checkbox" data-k="${k}" ${c}><span class="lbl">${s}</span></label>`;
+  }).join("");
+  document.querySelectorAll("[data-k=b_cartes],[data-k=b_notes]").forEach(el => { el.value = state[el.dataset.k] || ""; });
+}
+
+function countdown(){
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diff = Math.round((new Date(2027,1,24) - now) / 86400000);
+  document.getElementById("countdown").textContent =
+    diff > 0 ? `J-${diff}` : diff === 0 ? "C'est aujourd'hui !" : "Test passé — note ton nouveau score.";
+}
+
+function renderAll(){ renderToday(); renderWeeks(); renderBilan(); renderGoals(); countdown(); }
+
+// ---------- Interactions ----------
+document.addEventListener("change", e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (e.target.type === "checkbox"){
+    state[k] = e.target.checked;
+    // synchronise la même case affichée dans « Aujourd'hui » et « Semaines »
+    document.querySelectorAll(`input[data-k="${k}"]`).forEach(x => {
+      x.checked = e.target.checked;
+      const row = x.closest(".task"); if (row) row.classList.toggle("done", x.checked);
+    });
+  } else state[k] = e.target.value;
+  save(); renderGoals();
+});
+document.addEventListener("input", e => {
+  const k = e.target.dataset.k;
+  if (k && (e.target.tagName === "TEXTAREA" || e.target.type === "number")){ state[k] = e.target.value; save(); renderGoals(); }
+});
+document.getElementById("tabs").addEventListener("click", e => {
+  const t = e.target.dataset.t; if (!t) return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === t));
+  window.scrollTo({top:0});
+});
+document.getElementById("exp").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "progression-anglais-decembre-2026.json"; a.click();
+};
+document.getElementById("impBtn").onclick = () => document.getElementById("imp").click();
+document.getElementById("imp").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(txt => { try { state = JSON.parse(txt); save(); renderAll(); } catch (err) { alert("Fichier invalide."); } });
+};
+document.getElementById("reset").onclick = () => {
+  if (confirm("Effacer toute ta progression ?")){ state = {}; save(); renderAll(); }
+};
+
+renderAll();
+</script>
+</body>
+</html>

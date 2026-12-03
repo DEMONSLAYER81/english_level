@@ -85,11 +85,11 @@
 <header>
   <div class="wrap">
     <h1>Mon programme d'anglais — Décembre 2026</h1>
-    <div class="sub">Démarrage : mercredi 2 décembre 2026 · Niveau de départ : A2 (EF SET 32/100)</div>
+    <div class="sub">Démarrage : jeudi 3 décembre 2026 · Niveau de départ : A2 (EF SET 32/100)</div>
     <div class="hero">
       <div class="pill test">
         <div class="small" style="color:#fff">Prochain test EF SET</div>
-        <div class="big">Mercredi 24 février 2027</div>
+        <div class="big">Jeudi 25 février 2027</div>
         <div id="countdown" style="font-weight:600"></div>
       </div>
       <div class="pill">
@@ -177,7 +177,7 @@
 </main>
 
 <script>
-const KEY = "anglais-dec-2026";
+const KEY = "anglais-dec-2026-v2";
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -192,7 +192,7 @@ const TASKS = [
 ];
 const TUTOR = [5,9,12,16,19,23,26,30];
 const WEEKS = [
-  {n:1,start:2,end:6,theme:"Me and my daily life",gram:"Présent simple (I work, I live, I like…)",listen:"BBC « 6 Minute English »",
+  {n:1,start:3,end:6,theme:"Me and my daily life",gram:"Présent simple (I work, I live, I like…)",listen:"BBC « 6 Minute English »",
    prompt:"Describe your day: I wake up at… I go to work by… In the evening I…",vocab:"wake up, commute, have lunch, go to bed, weekend, usually, sometimes"},
   {n:2,start:7,end:13,theme:"My job",gram:"Présent simple + vocabulaire du travail",listen:"BBC « 6 Minute English »",
    prompt:"Explain your job: I work in the treasury department of… Every day I…",vocab:"bank, payment, invoice, exchange rate, report, deadline, meeting, colleague"},
@@ -208,7 +208,7 @@ function plan(day){
   const wd = new Date(2026, 11, day).getDay();
   const a = {ecoute:true, anki:true, ecriture:true, shadow:true, tuteur:TUTOR.includes(day)};
   let note = "";
-  if (day === 2) note = "Jour 1 : installer Anki + BBC Learning English.";
+  if (day === 3) note = "Jour 1 : installer Anki + BBC Learning English.";
   if (wd === 0){ a.ecriture=false; a.shadow=false; note="Révision : relire les corrections de la semaine. Écoute libre (série, vidéo)."; }
   if (day === 24){ a.ecriture=false; a.shadow=false; note="Réveillon : séance courte."; }
   if (day === 25){ a.ecoute=false; a.ecriture=false; a.shadow=false; note="Noël : Anki seulement."; }
@@ -224,10 +224,10 @@ function renderToday(){
   const el = document.getElementById("today");
   const now = new Date();
   let day = null;
-  if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 2) day = now.getDate();
+  if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 3) day = now.getDate();
   if (!day){
-    const before = now < new Date(2026,11,2);
-    el.innerHTML = `<h2>Aujourd'hui</h2><div class="card">${before ? "Le programme commence le mercredi 2 décembre 2026." :
+    const before = now < new Date(2026,11,3);
+    el.innerHTML = `<h2>Aujourd'hui</h2><div class="card">${before ? "Le programme commence le jeudi 3 décembre 2026." :
       "Le programme de décembre est terminé : remplis ton bilan et demande à Claude le programme de janvier."}</div>`;
     return;
   }
@@ -269,7 +269,7 @@ function renderWeeks(){
 
 function counts(){
   const c = {ecoute:0, anki:0, ecriture:0, shadow:0, tuteur:0, done:0, total:0};
-  for (let d = 2; d <= 31; d++){
+  for (let d = 3; d <= 31; d++){
     const {a} = plan(d);
     TASKS.forEach(t => { if (a[t.k]){ c.total++; if (state[id(d,t.k)]){ c[t.k]++; c.done++; } } });
   }
@@ -317,7 +317,7 @@ function renderBilan(){
 
 function countdown(){
   const now = new Date(); now.setHours(0,0,0,0);
-  const diff = Math.round((new Date(2027,1,24) - now) / 86400000);
+  const diff = Math.round((new Date(2027,1,25) - now) / 86400000);
   document.getElementById("countdown").textContent =
     diff > 0 ? `J-${diff}` : diff === 0 ? "C'est aujourd'hui !" : "Test passé — note ton nouveau score.";
 }
